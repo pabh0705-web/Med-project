@@ -1,0 +1,216 @@
+/* DentSmart Modern Stomatologiya Ilovasi Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --secondary: #0d9488;
+  --accent: #6366f1;
+  --bg-main: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(14, 165, 233, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(14, 165, 233, 0.6); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.tooth-item {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tooth-item:hover {
+  transform: translateY(-4px) scale(1.05);
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.12));
+}
+
+.tooth-item.selected {
+  transform: translateY(-4px) scale(1.1);
+  filter: drop-shadow(0 0 12px rgba(14, 165, 233, 0.8));
+}
+
+/* Odontogram Status Colors */
+.tooth-status-healthy {
+  fill: #ffffff;
+  stroke: #10b981;
+}
+.tooth-status-caries {
+  fill: #fee2e2;
+  stroke: #ef4444;
+}
+.tooth-status-filled {
+  fill: #e0f2fe;
+  stroke: #0284c7;
+}
+.tooth-status-pulpitis {
+  fill: #ffedd5;
+  stroke: #f97316;
+}
+.tooth-status-crown {
+  fill: #fef9c3;
+  stroke: #eab308;
+}
+.tooth-status-implant {
+  fill: #ede9fe;
+  stroke: #8b5cf6;
+}
+.tooth-status-extracted {
+  fill: #f1f5f9;
+  stroke: #94a3b8;
+  opacity: 0.5;
+}
+
+/* Glassmorphism subtle */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.85);
+}
+
+/* Print Styles for Invoices and Treatment Plans */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-receipt-modal,
+  #print-receipt-modal * {
+    visibility: visible;
+  }
+  #print-receipt-modal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Status Badges */
+.badge-status-completed {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+.badge-status-pending {
+  background-color: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.badge-status-in-progress {
+  background-color: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+.badge-status-cancelled {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.dark .badge-status-completed {
+  background-color: rgba(6, 95, 70, 0.2);
+  color: #6ee7b7;
+  border-color: rgba(167, 243, 208, 0.2);
+}
+.dark .badge-status-pending {
+  background-color: rgba(146, 64, 14, 0.2);
+  color: #fcd34d;
+  border-color: rgba(253, 230, 138, 0.2);
+}
+.dark .badge-status-in-progress {
+  background-color: rgba(30, 64, 175, 0.2);
+  color: #93c5fd;
+  border-color: rgba(191, 219, 254, 0.2);
+}
+.dark .badge-status-cancelled {
+  background-color: rgba(153, 27, 27, 0.2);
+  color: #fca5a5;
+  border-color: rgba(254, 202, 202, 0.2);
+}
+
+/* Login Screen */
+#login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 40%, #0e7490 100%);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+#login-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#app-root.hidden {
+  display: none !important;
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.dark .login-card {
+  background: #0f172a;
+}
+.login-error {
+  display: none;
+  color: #e11d48;
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+.login-error.show {
+  display: block;
+}
